@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="app.css">
+<title>Tony Tony Chinese 🦌 · Belajar Mandarin Interaktif</title>
+<style>
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hanzi {
+    font-family: 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif;
+  }
+  /* Custom Scrollbar for smooth mobile & desktop experience */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(101, 182, 135, 0.35); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(63, 155, 103, 0.6); }
+
+  /* Card Flip & Micro-animations */
+  @keyframes popIn {
+    0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .animate-pop {
+    animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes floatPanda {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(2deg); }
+  }
+  .panda-float {
+    animation: floatPanda 3.5s ease-in-out infinite;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-panda-bg text-panda-ink dark:bg-panda-darkbg dark:text-stone-100 transition-colors duration-200 min-h-screen pb-16">
+
+<!-- Toast Notification Container (Replaces alert/confirm) -->
+<div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+<!-- Custom Modal Dialog (Replaces confirm) -->
+<div id="modal-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+  <div id="modal-content" class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-6 max-w-sm w-full shadow-2xl animate-pop"></div>
+</div>
+
+<main class="max-w-3xl mx-auto px-4 pt-4 sm:pt-6">
+  <!-- Header Banner Tony Tony Chinese -->
+  <header class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-4 sm:p-5 shadow-panda mb-4 relative overflow-hidden">
+    <!-- Decorative Sakura / Chopper Pink Accent -->
+    <div class="absolute -right-6 -top-6 w-28 h-28 bg-bamboo-100/70 dark:bg-bamboo-900/30 rounded-full pointer-events-none"></div>
+    <div class="absolute right-12 -bottom-8 w-20 h-20 bg-bamboo-200/40 dark:bg-bamboo-800/20 rounded-full pointer-events-none"></div>
+
+    <div class="flex items-center justify-between gap-3 relative z-10">
+      <div class="flex items-center gap-3">
+        <!-- Cute SVG Chopper Mascot (Topi Pink Silang Putih + Tanduk Rusa + Hidung Biru) -->
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-sky-100 dark:bg-sky-950/60 border-2 border-bamboo-300 dark:border-bamboo-700 flex items-center justify-center shrink-0 panda-float shadow-xs overflow-hidden">
+          <svg viewBox="0 0 120 120" class="w-13 h-13 sm:w-15 sm:h-15" aria-label="Logo Tony Tony Chopper">
+            <!-- Tanduk Rusa Kiri & Kanan -->
+            <path d="M26 52 C12 46 8 30 14 22 C17 20 20 26 21 33 C23 25 27 21 30 24 C32 27 29 36 29 36 C32 28 36 27 38 31 C40 36 35 47 33 50 Z" fill="#8b5a2b" stroke="#291d1e" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M94 52 C108 46 112 30 106 22 C103 20 100 26 99 33 C97 25 93 21 90 24 C88 27 91 36 91 36 C88 28 84 27 82 31 C80 36 85 47 87 50 Z" fill="#8b5a2b" stroke="#291d1e" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Telinga Rusa -->
+            <ellipse cx="27" cy="57" rx="7" ry="4" transform="rotate(-20 27 57)" fill="#d4a373" stroke="#291d1e" stroke-width="2.2"/>
+            <ellipse cx="93" cy="57" rx="7" ry="4" transform="rotate(20 93 57)" fill="#d4a373" stroke="#291d1e" stroke-width="2.2"/>
+            <!-- Wajah Chopper -->
+            <ellipse cx="60" cy="76" rx="26" ry="22" fill="#d4a373" stroke="#291d1e" stroke-width="2.8"/>
+            <!-- Topi Silinder Pink -->
+            <path d="M33 48 L35 20 C35 12 85 12 85 20 L87 48 Z" fill="#e85d75" stroke="#291d1e" stroke-width="2.8" stroke-linejoin="round"/>
+            <!-- Pinggiran Topi Pink -->
+            <ellipse cx="60" cy="52" rx="35" ry="12" fill="#e85d75" stroke="#291d1e" stroke-width="2.8"/>
+            <path d="M32 54 Q60 66 88 54" fill="none" stroke="#b83b52" stroke-width="3"/>
+            <!-- Tanda Silang Putih (X) di Topi -->
+            <g transform="translate(60, 31) rotate(12)">
+              <rect x="-11" y="-3.5" width="22" height="7" rx="2" fill="#ffffff" stroke="#291d1e" stroke-width="1.8"/>
+              <rect x="-3.5" y="-11" width="7" height="22" rx="2" fill="#ffffff" stroke="#291d1e" stroke-width="1.8"/>
+            </g>
+            <!-- Mata Bulat Besar -->
+            <circle cx="48" cy="74" r="6.5" fill="#ffffff" stroke="#291d1e" stroke-width="2"/>
+            <circle cx="48" cy="74" r="4.2" fill="#181c1a"/>
+            <circle cx="46.5" cy="72.5" r="1.4" fill="#ffffff"/>
+            <circle cx="72" cy="74" r="6.5" fill="#ffffff" stroke="#291d1e" stroke-width="2"/>
+            <circle cx="72" cy="74" r="4.2" fill="#181c1a"/>
+            <circle cx="70.5" cy="72.5" r="1.4" fill="#ffffff"/>
+            <!-- Hidung Biru Khas Chopper -->
+            <ellipse cx="60" cy="80" rx="3.8" ry="2.5" fill="#2563eb" stroke="#291d1e" stroke-width="1.5"/>
+            <!-- Mulut Tersenyum Ceria -->
+            <path d="M52 84 Q56 87 60 83 Q64 87 68 84" fill="none" stroke="#291d1e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M54 85 Q60 95 66 85 Z" fill="#f472b6" stroke="#291d1e" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Tangan Melambai -->
+            <circle cx="29" cy="84" r="7.5" fill="#d4a373" stroke="#291d1e" stroke-width="2.4"/>
+            <circle cx="27" cy="82" r="1.8" fill="#5c3a21"/>
+            <circle cx="31" cy="83" r="1.8" fill="#5c3a21"/>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-black tracking-tight text-bamboo-600 dark:text-bamboo-400 uppercase">TONY TONY CHINESE</h1>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-bamboo-100 text-bamboo-700 dark:bg-bamboo-900/70 dark:text-bamboo-200">HSK 3.0</span>
+          </div>
+          <p id="sub" class="text-xs sm:text-sm text-panda-muted dark:text-stone-400 mt-0.5">Target hari ini: 0/10 kartu</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Streak & Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <div id="stk" title="Streak belajar harian" class="px-3 py-1.5 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-1">
+          🔥 0 hari
+        </div>
+        <button id="theme-btn" onclick="toggleTheme()" title="Ganti Mode Terang/Gelap" class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl border border-panda-border dark:border-panda-darkborder bg-panda-bg dark:bg-stone-800 flex items-center justify-center text-base hover:border-bamboo-400 transition cursor-pointer">
+          🌙
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mt-4">
+      <div class="flex justify-between items-center text-xs font-medium mb-1.5">
+        <span id="pt" class="text-bamboo-700 dark:text-bamboo-300 font-semibold">0 / 300 kata dihafal (0%)</span>
+        <span id="daily-badge" class="text-panda-muted dark:text-stone-400">🌸 Semangat!</span>
+      </div>
+      <div class="h-3 w-full bg-bamboo-50 dark:bg-stone-800 rounded-full overflow-hidden border border-bamboo-100 dark:border-stone-700 p-0.5">
+        <div id="pb" class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav id="nav" class="flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 mb-4" aria-label="Menu Utama"></nav>
+
+  <!-- Dynamic View Container -->
+  <section id="v" class="animate-pop"></section>
+
+  <!-- Footer Note -->
+  <footer class="mt-8 text-center text-xs text-panda-muted dark:text-stone-500 px-2">
+    <p>🦌 Tony Tony Chinese · Daftar 300 kosakata & 10 pola tata bahasa mengikuti silabus HSK 3.0. Ketuk ikon 🔊 untuk mendengarkan pelafalan Mandarin.</p>
+  </footer>
+</main>
+
+<script>
+/**
+ * 1. DATA KOSAKATA (300 KATA HSK 3.0) + EMOTICON RELEVAN
+ * Format: Hanzi|Pinyin|Arti|Emoticon (dikosongkan jika partikel/kata abstrak)
+ */
+const RAW = `爱|ài|mencintai; suka|❤️
+八|bā|delapan|8️⃣
+爸爸|bàba|ayah|👨
+吧|ba|partikel ajakan/saran|
+白天|báitiān|siang hari|☀️
+百|bǎi|seratus|💯
+半|bàn|setengah|🌗
+包子|bāozi|bakpao|🥟
+杯子|bēizi|gelas; cangkir|🥤
+本|běn|kata bantu untuk buku|📕
+边|biān|sisi; arah|↔️
+病|bìng|penyakit; sakit|🤒
+不|bù|tidak|🚫
+不客气|bú kèqi|sama-sama|😊
+不要|búyào|jangan|🙅
+菜|cài|sayur; hidangan|🥬
+茶|chá|teh|🍵
+唱|chàng|menyanyi|🎤
+超市|chāoshì|supermarket|🏪
+车|chē|mobil; kendaraan|🚗
+吃|chī|makan|🍽️
+出租车|chūzūchē|taksi|🚕
+穿|chuān|memakai (baju)|👕
+打电话|dǎ diànhuà|menelepon|📞
+大|dà|besar|🐘
+大家|dàjiā|semuanya|👨‍👩‍👧‍👦
+大学|dàxué|universitas|🎓
+大学生|dàxuéshēng|mahasiswa|🧑‍🎓
+到|dào|tiba; sampai|📍
+的|de|partikel penghubung (milik)|
+第|dì|awalan urutan (ke-)|🔢
+弟弟|dìdi|adik laki-laki|👦
+点|diǎn|pukul; titik|⏰
+店|diàn|toko|🏬
+电话|diànhuà|telepon|☎️
+电脑|diànnǎo|komputer|💻
+电视|diànshì|televisi|📺
+电影|diànyǐng|film|🎬
+电影院|diànyǐngyuàn|bioskop|🍿
+东西|dōngxi|barang|🛍️
+都|dōu|semua; sama-sama|
+读|dú|membaca|📖
+读书|dúshū|membaca; belajar|📚
+对|duì|benar; terhadap|✅
+对不起|duìbuqǐ|maaf|🙇
+多|duō|banyak|
+多少|duōshao|berapa banyak|🔢
+儿子|érzi|anak laki-laki|👦
+二|èr|dua|2️⃣
+饭|fàn|nasi; makanan|🍚
+饭店|fàndiàn|restoran; hotel|🏨
+房间|fángjiān|kamar|🛏️
+非常|fēicháng|sangat|✨
+飞机|fēijī|pesawat|✈️
+分|fēn|menit; poin|⏱️
+分钟|fēnzhōng|menit|⏲️
+高兴|gāoxìng|senang|😄
+歌|gē|lagu|🎵
+哥哥|gēge|kakak laki-laki|🧑
+个|gè|kata bantu umum|
+给|gěi|memberi; untuk|🎁
+公司|gōngsī|perusahaan|🏢
+工作|gōngzuò|bekerja; pekerjaan|💼
+狗|gǒu|anjing|🐶
+贵|guì|mahal|💎
+国|guó|negara|🌏
+还|hái|masih; juga|
+孩子|háizi|anak|🧒
+汉语|Hànyǔ|bahasa Mandarin|🗣️
+汉字|Hànzì|huruf Mandarin|🈳
+好|hǎo|baik; bagus|👍
+好吃|hǎochī|enak|😋
+好看|hǎokàn|bagus dilihat|😍
+好听|hǎotīng|enak didengar|🎶
+好玩儿|hǎowánr|seru|🎡
+号|hào|nomor; tanggal|📅
+喝|hē|minum|🥤
+和|hé|dan; dengan|🤝
+很|hěn|sangat; cukup|
+后|hòu|setelah; belakang|⬅️
+回|huí|kembali; pulang|🔙
+会|huì|bisa (karena belajar)|💡
+火车|huǒchē|kereta api|🚆
+鸡蛋|jīdàn|telur|🥚
+几|jǐ|berapa; beberapa|❓
+家|jiā|keluarga; rumah|🏠
+家人|jiārén|anggota keluarga|👪
+见|jiàn|bertemu; melihat|👀
+件|jiàn|kata bantu untuk baju/hal|👔
+饺子|jiǎozi|pangsit|🥟
+叫|jiào|dipanggil; memanggil|📣
+姐姐|jiějie|kakak perempuan|👩
+今年|jīnnián|tahun ini|🗓️
+今天|jīntiān|hari ini|📆
+九|jiǔ|sembilan|9️⃣
+觉得|juéde|merasa; menganggap|💭
+开|kāi|membuka; mulai|🔓
+开车|kāichē|menyetir mobil|🚘
+看|kàn|melihat; menonton|👁️
+看病|kànbìng|berobat|🩺
+看见|kànjiàn|melihat (tampak)|👀
+可以|kěyǐ|boleh; bisa|👌
+课|kè|pelajaran; kelas|📝
+口|kǒu|mulut; kata bantu orang|👄
+块|kuài|keping; yuan (lisan)|💴
+来|lái|datang|🚶
+老师|lǎoshī|guru|👩‍🏫
+了|le|partikel selesai/perubahan|
+冷|lěng|dingin|🥶
+里|lǐ|dalam|📥
+两|liǎng|dua (benda)|✌️
+零|líng|nol|0️⃣
+六|liù|enam|6️⃣
+妈妈|māma|ibu|👩
+吗|ma|partikel tanya|❓
+买|mǎi|membeli|🛒
+卖|mài|menjual|🏷️
+忙|máng|sibuk|🏃
+猫|māo|kucing|🐱
+没关系|méi guānxi|tidak apa-apa|😌
+没事|méishì|tidak masalah|👍
+没有|méiyǒu|tidak punya; tidak ada|🈳
+妹妹|mèimei|adik perempuan|👧
+们|men|akhiran jamak|
+米饭|mǐfàn|nasi|🍚
+面包|miànbāo|roti|🍞
+面条儿|miàntiáor|mi|🍜
+明年|míngnián|tahun depan|⏭️
+明天|míngtiān|besok|🌅
+名字|míngzi|nama|🪪
+哪|nǎ|yang mana|🤔
+哪个|nǎge|yang mana|👉
+哪里|nǎlǐ|di mana|🗺️
+哪儿|nǎr|di mana|📍
+哪些|nǎxiē|yang mana saja|🔍
+那|nà|itu|👉
+那边|nàbiān|sebelah sana|➡️
+那个|nàge|yang itu|👉
+那里|nàlǐ|di sana|📍
+那儿|nàr|di sana|📍
+那些|nàxiē|itu (jamak)|👉
+男|nán|laki-laki|♂️
+男朋友|nánpéngyou|pacar laki-laki|💑
+呢|ne|partikel tanya lanjutan|
+能|néng|bisa; mampu|💪
+你|nǐ|kamu|🫵
+你好|nǐ hǎo|halo|👋
+你们|nǐmen|kalian|👥
+年|nián|tahun|🎆
+您|nín|Anda (sopan)|🙇
+牛奶|niúnǎi|susu|🥛
+女|nǚ|perempuan|♀️
+女儿|nǚ'ér|anak perempuan|👧
+女朋友|nǚpéngyou|pacar perempuan|💑
+女士|nǚshì|Ibu; Nyonya|👩‍💼
+朋友|péngyou|teman|🧑‍🤝‍🧑
+便宜|piányi|murah|🏷️
+漂亮|piàoliang|cantik|🌸
+苹果|píngguǒ|apel|🍎
+七|qī|tujuh|7️⃣
+起床|qǐchuáng|bangun tidur|⏰
+千|qiān|seribu|💰
+前|qián|depan|⬆️
+钱|qián|uang|💵
+请|qǐng|silakan; mengundang|🙏
+请问|qǐngwèn|permisi, boleh tanya|🙋
+去|qù|pergi|🚶‍♂️
+去年|qùnián|tahun lalu|⏪
+热|rè|panas|🥵
+人|rén|orang|🧍
+认识|rènshi|kenal|🤝
+日|rì|hari; tanggal|☀️
+三|sān|tiga|3️⃣
+商店|shāngdiàn|toko|🏪
+上|shàng|atas; naik|⬆️
+上班|shàngbān|berangkat kerja|💼
+上课|shàngkè|masuk kelas|🏫
+上午|shàngwǔ|pagi (jam kerja)|🌤️
+上学|shàngxué|pergi sekolah|🎒
+少|shǎo|sedikit|🤏
+谁|shéi/shuí|siapa|🕵️
+什么|shénme|apa|❓
+生病|shēngbìng|jatuh sakit|🤒
+十|shí|sepuluh|🔟
+时候|shíhou|waktu|⏳
+时间|shíjiān|waktu|🕒
+事|shì|urusan; hal|📋
+是|shì|adalah|
+手机|shǒujī|ponsel|📱
+书|shū|buku|📘
+书店|shūdiàn|toko buku|📚
+水|shuǐ|air|💧
+水果|shuǐguǒ|buah|🍓
+睡|shuì|tidur|😴
+睡觉|shuìjiào|tidur|🛌
+说|shuō|berkata|💬
+说话|shuōhuà|berbicara|🗣️
+四|sì|empat|4️⃣
+岁|suì|tahun (usia)|🎂
+他|tā|dia (laki-laki)|👨
+它|tā|dia (benda/hewan)|🐾
+她|tā|dia (perempuan)|👩
+他们|tāmen|mereka|👥
+它们|tāmen|mereka (benda)|📦
+她们|tāmen|mereka (perempuan)|👭
+太|tài|terlalu; sangat|
+天|tiān|hari; langit|🌤️
+天气|tiānqì|cuaca|⛅
+听|tīng|mendengar|👂
+听见|tīngjiàn|terdengar|🎧
+同学|tóngxué|teman sekelas|🧑‍🎓
+外|wài|luar|📤
+外边|wàibian|di luar|🏞️
+玩|wán|bermain|🎮
+晚|wǎn|terlambat; malam|🌙
+晚饭|wǎnfàn|makan malam|🍲
+晚上|wǎnshang|malam|🌃
+喂|wèi|halo (telepon)|📲
+问|wèn|bertanya|❓
+问题|wèntí|pertanyaan; masalah|⁉️
+我|wǒ|saya|🙋
+我们|wǒmen|kami; kita|👨‍👩‍👧
+五|wǔ|lima|5️⃣
+午饭|wǔfàn|makan siang|🍱
+喜欢|xǐhuan|suka|🥰
+下|xià|bawah; turun|⬇️
+下雨|xià yǔ|hujan turun|🌧️
+下班|xiàbān|pulang kerja|🏠
+下课|xiàkè|selesai pelajaran|🔔
+下午|xiàwǔ|sore|🌇
+先生|xiānsheng|Tuan; Bapak|🤵
+现在|xiànzài|sekarang|⌚
+想|xiǎng|ingin; berpikir|🤔
+小|xiǎo|kecil|🐣
+小朋友|xiǎopéngyǒu|anak kecil|🧒
+小时|xiǎoshí|jam (durasi)|⏳
+小学|xiǎoxué|SD|🏫
+小学生|xiǎoxuéshēng|siswa SD|🎒
+些|xiē|beberapa|
+写|xiě|menulis|✍️
+谢谢|xièxie|terima kasih|🙏
+新|xīn|baru|🆕
+星期|xīngqī|minggu (pekan)|📅
+星期日|xīngqīrì|hari Minggu|🗓️
+星期天|xīngqītiān|hari Minggu|🗓️
+休息|xiūxi|istirahat|🛋️
+学|xué|belajar|📖
+学生|xuéshēng|murid|🎓
+学习|xuéxí|belajar|📝
+学校|xuéxiào|sekolah|🏫
+雪|xuě|salju|❄️
+要|yào|mau; perlu|
+也|yě|juga|
+一|yī|satu|1️⃣
+衣服|yīfu|pakaian|👗
+医生|yīshēng|dokter|👨‍⚕️
+医院|yīyuàn|rumah sakit|🏥
+一半|yíbàn|setengah|🌓
+一下|yíxià|sebentar; coba|⏱️
+椅子|yǐzi|kursi|🪑
+一点儿|yìdiǎnr|sedikit|🤏
+一些|yìxiē|beberapa|
+有|yǒu|punya; ada|
+有的|yǒude|sebagian|
+有点儿|yǒudiǎnr|agak|
+有些|yǒuxiē|sebagian; agak|
+雨|yǔ|hujan|☔
+元|yuán|yuan|💴
+月|yuè|bulan|🌙
+再|zài|lagi|🔄
+在|zài|di; sedang|📍
+再见|zàijiàn|sampai jumpa|👋
+早|zǎo|pagi; awal|🌅
+早饭|zǎofàn|sarapan|🥐
+早上|zǎoshang|pagi|🌞
+怎么|zěnme|bagaimana|🤷
+怎么样|zěnmeyàng|bagaimana|🤔
+找|zhǎo|mencari|🔎
+这|zhè|ini|👇
+这边|zhèbiān|sebelah sini|⬅️
+这个|zhège|yang ini|👇
+这里|zhèlǐ|di sini|📍
+这儿|zhèr|di sini|📍
+这些|zhèxiē|ini (jamak)|👇
+真|zhēn|sungguh|
+正在|zhèngzài|sedang|⏳
+只|zhī|kata bantu hewan|🐾
+知道|zhīdào|tahu|🧠
+中国|Zhōngguó|Tiongkok|🇨🇳
+中文|Zhōngwén|bahasa Mandarin|🀄
+中午|zhōngwǔ|tengah hari|☀️
+中学|zhōngxué|SMP/SMA|🏫
+中学生|zhōngxuéshēng|siswa SMP/SMA|🧑‍🎓
+住|zhù|tinggal|🏡
+桌子|zhuōzi|meja|🪑
+字|zì|huruf; aksara|🔣
+昨天|zuótiān|kemarin|⏮️
+坐|zuò|duduk; naik|💺
+做|zuò|membuat; melakukan|🛠️
+做饭|zuò fàn|memasak|🍳`;
+
+const W = RAW.split("\n").map((l, i) => {
+  const [h, p, m, e = ""] = l.split("|");
+  return { i, h, p, m, e: e.trim() };
+});
+
+/**
+ * 2. DATA 10 GRAMMAR HSK 1
+ */
+const G = [
+  ["Urutan dasar: Subjek + Kata kerja + Objek", "Waktu dan tempat biasanya diletakkan di depan kata kerja.", [["我喝茶。", "Wǒ hē chá.", "Saya minum teh."], ["我们学习中文。", "Wǒmen xuéxí Zhōngwén.", "Kami belajar bahasa Mandarin."]]],
+  ["Menyatakan identitas dengan 是", "A + 是 + B. Jangan pakai 是 langsung sebelum kata sifat.", [["我是学生。", "Wǒ shì xuéshēng.", "Saya murid."], ["那是医院。", "Nà shì yīyuàn.", "Itu rumah sakit."]]],
+  ["Kata sifat dengan 很", "Subjek + 很 + kata sifat. Tanpa 是. 很 sering hanya penghubung, tidak selalu berarti 'sangat'.", [["天气很冷。", "Tiānqì hěn lěng.", "Cuacanya dingin."], ["她很高兴。", "Tā hěn gāoxìng.", "Dia senang."]]],
+  ["Punya/ada dengan 有", "Pemilik/tempat + 有 + benda. Bentuk negatifnya pakai 没有, bukan 不有.", [["我有一本书。", "Wǒ yǒu yì běn shū.", "Saya punya sebuah buku."], ["我没有车。", "Wǒ méiyǒu chē.", "Saya tidak punya mobil."]]],
+  ["Pertanyaan ya/tidak dengan 吗", "Kalimat pernyataan + 吗. Urutan kata tidak berubah.", [["你是学生吗？", "Nǐ shì xuéshēng ma?", "Apakah kamu murid?"], ["你喜欢茶吗？", "Nǐ xǐhuan chá ma?", "Apakah kamu suka teh?"]]],
+  ["Kata tanya tetap di tempatnya", "Kata tanya ditaruh di posisi jawabannya, tidak dipindah ke depan.", [["你叫什么名字？", "Nǐ jiào shénme míngzi?", "Siapa namamu?"], ["这个多少钱？", "Zhège duōshao qián?", "Ini berapa harganya?"]]],
+  ["Negasi: 不 dan 没有", "不 untuk kebiasaan/keadaan/rencana. 没有 untuk 'punya' dan kejadian yang belum terjadi.", [["我不喝茶。", "Wǒ bù hē chá.", "Saya tidak minum teh."], ["他昨天没有来。", "Tā zuótiān méiyǒu lái.", "Dia kemarin tidak datang."]]],
+  ["Selesai/perubahan dengan 了", "Kata kerja + 了 = tindakan selesai. 了 di akhir kalimat = situasi baru. Bukan sekadar kala lampau.", [["我买了一本书。", "Wǒ mǎi le yì běn shū.", "Saya sudah membeli sebuah buku."], ["天气冷了。", "Tiānqì lěng le.", "Cuaca jadi dingin."]]],
+  ["Sedang berlangsung: 在 / 正在", "Subjek + 在/正在 + kata kerja. Boleh ditambah 呢 di akhir kalimat.", [["我在看书。", "Wǒ zài kàn shū.", "Saya sedang membaca."], ["他们正在上课呢。", "Tāmen zhèngzài shàngkè ne.", "Mereka sedang belajar di kelas."]]],
+  ["Posisi waktu, tempat, dan tujuan", "Subjek + waktu + 在 + tempat + kata kerja. Dua kata kerja bisa berurutan (pergi untuk melakukan).", [["他在公司工作。", "Tā zài gōngsī gōngzuò.", "Dia bekerja di perusahaan."], ["她去超市买水果。", "Tā qù chāoshì mǎi shuǐguǒ.", "Dia pergi ke supermarket membeli buah."]]]
+];
+
+/**
+ * 3. BANK TEMPLATE GENERATOR SOAL GRAMMAR & SUSUN KALIMAT (OFFLINE SMART ENGINE)
+ */
+const GRAMMAR_TEMPLATES = [
+  {
+    gIdx: 1, type: "blank",
+    prompt: "Lengkapi kalimat identitas berikut: 我 ___ 学生。(Saya adalah murid.)",
+    pinyin: "Wǒ ___ xuéshēng.",
+    answer: "是",
+    options: ["是", "很", "在", "有"],
+    explain: "Gunakan 是 (shì) untuk menghubungkan subjek dengan kata benda/identitas (A + 是 + B)."
+  },
+  {
+    gIdx: 2, type: "blank",
+    prompt: "Lengkapi kalimat kata sifat berikut: 今天天气 ___ 热。(Hari ini cuacanya panas.)",
+    pinyin: "Jīntiān tiānqì ___ rè.",
+    answer: "很",
+    options: ["很", "是", "有", "了"],
+    explain: "Kata sifat dalam Mandarin dihubungkan dengan 很 (hěn), bukan 是."
+  },
+  {
+    gIdx: 3, type: "blank",
+    prompt: "Ubah ke bentuk negatif 'tidak punya': 我 ___ 钱。(Saya tidak punya uang.)",
+    pinyin: "Wǒ ___ qián.",
+    answer: "没有",
+    options: ["没有", "不有", "不是", "没是"],
+    explain: "Negatif dari 有 (punya/ada) selalu menggunakan 没有 (méiyǒu), tidak pernah 不有."
+  },
+  {
+    gIdx: 4, type: "blank",
+    prompt: "Ubah menjadi pertanyaan ya/tidak: 你喜欢喝茶 ___ ？(Apakah kamu suka minum teh?)",
+    pinyin: "Nǐ xǐhuan hē chá ___?",
+    answer: "吗",
+    options: ["吗", "呢", "吧", "的"],
+    explain: "Partikel tanya 吗 (ma) diletakkan di akhir kalimat pernyataan untuk membentuk pertanyaan ya/tidak."
+  },
+  {
+    gIdx: 5, type: "blank",
+    prompt: "Tanyakan harga barang: 这个苹果 ___ 钱？(Apel ini berapa harganya?)",
+    pinyin: "Zhège píngguǒ ___ qián?",
+    answer: "多少",
+    options: ["多少", "什么", "谁", "哪儿"],
+    explain: "Gunakan 多少 (duōshao) untuk menanyakan jumlah atau harga (多少钱 = berapa harganya)."
+  },
+  {
+    gIdx: 6, type: "blank",
+    prompt: "Kejadian lampau yang tidak terjadi: 他昨天 ___ 去学校。(Dia kemarin tidak pergi ke sekolah.)",
+    pinyin: "Tā zuótiān ___ qù xuéxiào.",
+    answer: "没有",
+    options: ["没有", "不", "不要", "不是"],
+    explain: "Untuk menyangkal tindakan yang terjadi di masa lampau (昨天 = kemarin), gunakan 没有."
+  },
+  {
+    gIdx: 7, type: "blank",
+    prompt: "Nyatakan perubahan cuaca: 下雨 ___ ，天气冷了。(Hujan sudah turun, cuaca menjadi dingin.)",
+    pinyin: "Xià yǔ ___, tiānqì lěng le.",
+    answer: "了",
+    options: ["了", "吗", "在", "的"],
+    explain: "Partikel 了 (le) di akhir kalimat menandakan terjadinya situasi atau perubahan kondisi baru."
+  },
+  {
+    gIdx: 8, type: "blank",
+    prompt: "Nyatakan aktivitas yang sedang berlangsung: 妈妈 ___ 做饭呢。(Ibu sedang memasak.)",
+    pinyin: "Māma ___ zuò fàn ne.",
+    answer: "正在",
+    options: ["正在", "已经", "没有", "多少"],
+    explain: "正在 (zhèngzài) atau 在 diletakkan sebelum kata kerja untuk menyatakan aksi yang sedang berlangsung."
+  },
+  {
+    gIdx: 9, type: "blank",
+    prompt: "Nyatakan lokasi kegiatan: 爸爸 ___ 医院工作。(Ayah bekerja di rumah sakit.)",
+    pinyin: "Bàba ___ yīyuàn gōngzuò.",
+    answer: "在",
+    options: ["在", "去", "是", "有"],
+    explain: "Pola lokasi: Subjek + 在 + Tempat + Kata Kerja."
+  },
+  {
+    gIdx: 0, type: "order",
+    prompt: "Susun kata-kata berikut menjadi kalimat yang benar: 'Kami minum air'",
+    words: ["我们", "喝", "水"],
+    answer: "我们喝水",
+    pinyin: "Wǒmen hē shuǐ.",
+    explain: "Urutan dasar Mandarin: Subjek (我们) + Kata Kerja (喝) + Objek (水)."
+  },
+  {
+    gIdx: 9, type: "order",
+    prompt: "Susun kata berikut menjadi kalimat: 'Dia pergi ke toko membeli buku'",
+    words: ["她", "去", "商店", "买", "书"],
+    answer: "她去商店买书",
+    pinyin: "Tā qù shāngdiàn mǎi shū.",
+    explain: "Subjek (她) + 去 + Tempat (商店) + Tujuan/Kata Kerja (买书)."
+  },
+  {
+    gIdx: 2, type: "order",
+    prompt: "Susun kata berikut menjadi kalimat: 'Kucing kecil sangat lucu/bagus dilihat'",
+    words: ["小猫", "很", "好看"],
+    answer: "小猫很好看",
+    pinyin: "Xiǎomāo hěn hǎokàn.",
+    explain: "Subjek (小猫) + 很 + Kata Sifat (好看)."
+  },
+  {
+    gIdx: 5, type: "order",
+    prompt: "Susun pertanyaan berikut: 'Siapa nama kamu?'",
+    words: ["你", "叫", "什么", "名字"],
+    answer: "你叫什么名字",
+    pinyin: "Nǐ jiào shénme míngzi?",
+    explain: "Kata tanya 什么 tetap berada di posisi objek (setelah 叫, sebelum 名字)."
+  }
+];
+
+/**
+ * 4. STATE MANAGEMENT & LOCAL STORAGE
+ */
+const DEFAULT_STATE = {
+  st: {},          // status kata: undefined=baru, 0=lagi, 1=belajar, 2=hafal
+  days: {},        // tanggal YYYY-MM-DD -> jumlah aktivitas
+  streak: 0,
+  last: "",
+  dailyGoal: 10,
+  quizStats: { correct: 0, total: 0 },
+  theme: "auto"
+};
+
+let S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+try {
+  const saved = JSON.parse(localStorage.getItem("hsk1_panda_v2") || localStorage.getItem("hsk1") || "null");
+  if (saved) {
+    S = { ...DEFAULT_STATE, ...saved, quizStats: { ...DEFAULT_STATE.quizStats, ...(saved.quizStats || {}) } };
+  }
+} catch (e) {}
+
+const save = () => {
+  try { localStorage.setItem("hsk1_panda_v2", JSON.stringify(S)); } catch (e) {}
+};
+
+const $ = id => document.getElementById(id);
+const td = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+
+let tab = "k";
+let cur = null;
+let flip = false;
+let quizMode = "vocab_meaning"; // vocab_meaning | vocab_hanzi | grammar_mix | ai_quiz
+let Q = null;
+let orderSelection = [];
+let fq = "";
+let ff = "all";
+let fCat = "all";
+let aiQuizLoading = false;
+
+// Chat History untuk Tutor Chopper AI
+let chatMessages = [
+  {
+    role: "assistant",
+    text: "Nǐ hǎo! 你好 🦌✨ Aku **Chopper Laoshi**! Siap bantu kamu jago HSK 1. Mau tanya beda grammar, latihan percakapan Mandarin, atau minta contoh kalimat dari kosakata yang belum kamu hafal?"
+  }
+];
+let chatLoading = false;
+
+/**
+ * 5. THEME, TOAST, MODAL & TEXT-TO-SPEECH (TTS)
+ */
+function applyTheme() {
+  const root = document.documentElement;
+  const isDark = S.theme === "dark" || (S.theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.classList.toggle("dark", isDark);
+  const btn = $("theme-btn");
+  if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+}
+
+function toggleTheme() {
+  const isCurrentlyDark = document.documentElement.classList.contains("dark");
+  S.theme = isCurrentlyDark ? "light" : "dark";
+  save();
+  applyTheme();
+}
+
+function showToast(msg, type = "info") {
+  const box = $("toast-box");
+  if (!box) return;
+  const el = document.createElement("div");
+  const colors = type === "ok"
+    ? "bg-bamboo-600 text-white border-bamboo-500"
+    : type === "err"
+    ? "bg-rose-600 text-white border-rose-500"
+    : "bg-panda-ink text-white dark:bg-stone-800 border-stone-700";
+  el.className = `${colors} border px-4 py-3 rounded-2xl shadow-lg text-sm font-medium text-center animate-pop`;
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity 0.25s";
+    setTimeout(() => el.remove(), 260);
+  }, 2600);
+}
+
+function showConfirmModal(title, desc, onConfirm) {
+  const overlay = $("modal-overlay");
+  const content = $("modal-content");
+  content.innerHTML = `
+    <div class="text-center">
+      <div class="text-3xl mb-2">🦌</div>
+      <h3 class="text-lg font-bold text-panda-ink dark:text-white">${title}</h3>
+      <p class="text-sm text-panda-muted dark:text-stone-400 mt-1.5">${desc}</p>
+      <div class="flex gap-2.5 mt-5">
+        <button id="modal-cancel" class="flex-1 py-2.5 px-4 rounded-xl border border-panda-border dark:border-stone-700 font-semibold text-sm hover:bg-stone-100 dark:hover:bg-stone-800 transition cursor-pointer">Batal</button>
+        <button id="modal-ok" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 text-white font-semibold text-sm hover:bg-rose-700 transition cursor-pointer">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  `;
+  overlay.classList.remove("hidden");
+  overlay.classList.add("flex");
+  $("modal-cancel").onclick = () => {
+    overlay.classList.add("hidden");
+    overlay.classList.remove("flex");
+  };
+  $("modal-ok").onclick = () => {
+    overlay.classList.add("hidden");
+    overlay.classList.remove("flex");
+    onConfirm();
+  };
+}
+
+function speak(text, e) {
+  if (e) e.stopPropagation();
+  // APK (Capacitor): pakai Text-to-Speech bawaan Android
+  try {
+    const cap = window.Capacitor;
+    if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.registerPlugin) {
+      const tts = (window.__tts = window.__tts || cap.registerPlugin("TextToSpeech"));
+      tts.stop().catch(() => {}).then(() =>
+        tts.speak({ text, lang: "zh-CN", rate: 0.85, pitch: 1.0, volume: 1.0, category: "ambient" })
+      ).catch(() => showToast("Suara Mandarin belum tersedia. Pasang 'Google Text-to-Speech' + data bahasa Mandarin di Pengaturan Android.", "err"));
+      return;
+    }
+  } catch (err) {}
+  if (!("speechSynthesis" in window)) {
+    showToast("Browser tidak mendukung audio suara.", "err");
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "zh-CN";
+    u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  } catch (err) {
+    showToast("Gagal memutar suara.", "err");
+  }
+}
+
+/**
+ * 6. LOGIKA PROGRES & HEADER
+ */
+function rate(i, v) {
+  S.st[i] = v;
+  const t = td();
+  S.days[t] = (S.days[t] || 0) + 1;
+  if (S.last !== t) {
+    const yDate = new Date(Date.now() - 864e5);
+    const y = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, '0')}-${String(yDate.getDate()).padStart(2, '0')}`;
+    S.streak = S.last === y ? S.streak + 1 : 1;
+    S.last = t;
+  }
+  save();
+  head();
+}
+
+function head() {
+  const mastered = W.filter(w => S.st[w.i] === 2).length;
+  const pct = Math.round((mastered / W.length) * 100);
+  $("pb").style.width = `${(mastered / W.length) * 100}%`;
+  $("pt").textContent = `${mastered} / ${W.length} kata dihafal (${pct}%)`;
+  $("stk").innerHTML = `🔥 ${S.streak || 0} hari`;
+
+  const todayCount = S.days[td()] || 0;
+  const goal = S.dailyGoal || 10;
+  $("sub").textContent = `Target hari ini: ${todayCount}/${goal} aktivitas`;
+  $("daily-badge").textContent = todayCount >= goal ? "🎉 Target Tercapai!" : `🌸 Kurang ${goal - todayCount} lagi`;
+}
+
+/**
+ * 7. NAVIGASI TABS
+ */
+function nav() {
+  const tabs = [
+    ["k", "🎴 Kartu"],
+    ["q", "🎯 Kuis & Generator"],
+    ["l", "📖 Kosakata"],
+    ["g", "📐 Grammar"],
+    ["p", "📊 Progres"],
+    ["ai", "🦌 Tanya Chopper AI"]
+  ];
+  $("nav").innerHTML = tabs.map(([id, label]) => {
+    const active = tab === id;
+    return `<button onclick="switchTab('${id}')" class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+      active
+        ? "bg-bamboo-600 text-white border-bamboo-600 shadow-sm"
+        : "bg-white dark:bg-panda-darkcard text-panda-ink dark:text-stone-200 border-panda-border dark:border-panda-darkborder hover:border-bamboo-400"
+    }">${label}</button>`;
+  }).join("");
+}
+
+function switchTab(t) {
+  tab = t;
+  if (t === "k" && !cur) cur = pick();
+  if (t === "q" && !Q) Q = null;
+  nav();
+  show();
+}
+
+function pick() {
+  const unmastered = W.filter(w => S.st[w.i] !== 2 && w.i !== (cur && cur.i));
+  const pool = unmastered.length ? unmastered : W;
+  const weights = pool.map(w => S.st[w.i] === 0 ? 3.5 : S.st[w.i] === 1 ? 2 : 1.2);
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let j = 0; j < pool.length; j++) {
+    r -= weights[j];
+    if (r <= 0) return pool[j];
+  }
+  return pool[0];
+}
+
+function show() {
+  const v = $("v");
+  v.classList.remove("animate-pop");
+  void v.offsetWidth;
+  v.classList.add("animate-pop");
+
+  if (tab === "k") {
+    cur = cur || pick();
+    card();
+  } else if (tab === "q") {
+    quiz();
+  } else if (tab === "l") {
+    list();
+  } else if (tab === "g") {
+    renderGrammar();
+  } else if (tab === "p") {
+    renderProgress();
+  } else if (tab === "ai") {
+    renderAITutor();
+  }
+}
+
+/**
+ * 8. TAB 1: FLASHCARD INTERAKTIF
+ */
+function getStatusBadge(st) {
+  if (st === 2) return `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-bamboo-100 text-bamboo-700 dark:bg-bamboo-900/60 dark:text-bamboo-300">✅ Hafal</span>`;
+  if (st === 1) return `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300">📖 Belajar</span>`;
+  if (st === 0) return `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300">🔄 Lagi</span>`;
+  return `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400">🆕 Baru</span>`;
+}
+
+function card() {
+  const st = S.st[cur.i];
+  $("v").innerHTML = `
+    <div onclick="flip=!flip;card()" class="bg-white dark:bg-panda-darkcard border-2 border-panda-border dark:border-panda-darkborder hover:border-bamboo-400 dark:hover:border-bamboo-600 rounded-[24px] p-6 sm:p-8 shadow-panda-lg min-h-[280px] flex flex-col justify-between cursor-pointer transition-all select-none relative">
+      <div class="flex items-center justify-between">
+        ${getStatusBadge(st)}
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-panda-muted dark:text-stone-500 font-medium">#${cur.i + 1}/300</span>
+          <button onclick="speak('${cur.h}', event)" title="Dengarkan Pelafalan" class="w-10 h-10 rounded-full bg-bamboo-50 dark:bg-bamboo-900/50 text-bamboo-700 dark:text-bamboo-300 hover:bg-bamboo-100 flex items-center justify-center text-lg transition cursor-pointer">🔊</button>
+        </div>
+      </div>
+
+      <div class="text-center my-auto py-4">
+        ${cur.e ? `<div class="text-4xl sm:text-5xl mb-2">${cur.e}</div>` : `<div class="h-4"></div>`}
+        <div class="hanzi text-5xl sm:text-7xl font-bold tracking-wide text-panda-ink dark:text-white">${cur.h}</div>
+        ${flip ? `
+          <div class="mt-4 pt-4 border-t border-dashed border-panda-border dark:border-stone-700 animate-pop">
+            <div class="text-xl sm:text-2xl font-bold text-panda-coral">${cur.p}</div>
+            <div class="text-base sm:text-lg font-medium text-panda-ink dark:text-stone-200 mt-1">${cur.m}</div>
+          </div>
+        ` : `
+          <div class="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-panda-muted dark:text-stone-400 bg-panda-bg dark:bg-stone-800/80 px-3.5 py-1.5 rounded-full">
+            👆 Ketuk kartu untuk melihat pinyin & arti
+          </div>
+        `}
+      </div>
+
+      <div class="text-center text-[11px] text-panda-muted dark:text-stone-500">
+        Pilih tingkat penguasaanmu di bawah
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2.5 mt-3.5">
+      <button onclick="nx(0)" class="py-3.5 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/50 border border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 font-bold text-sm transition cursor-pointer flex flex-col items-center gap-0.5">
+        <span>🔄 Lagi</span>
+        <span class="text-[10px] font-normal opacity-80">Ulangi segera</span>
+      </button>
+      <button onclick="nx(1)" class="py-3.5 px-3 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-900/50 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 font-bold text-sm transition cursor-pointer flex flex-col items-center gap-0.5">
+        <span>📖 Belajar</span>
+        <span class="text-[10px] font-normal opacity-80">Masih ingat-ingat</span>
+      </button>
+      <button onclick="nx(2)" class="py-3.5 px-3 rounded-2xl bg-bamboo-600 hover:bg-bamboo-700 text-white border border-bamboo-600 font-bold text-sm shadow-sm transition cursor-pointer flex flex-col items-center gap-0.5">
+        <span>🌸 Hafal</span>
+        <span class="text-[10px] font-normal opacity-90">Sudah kuasai!</span>
+      </button>
+    </div>
+  `;
+}
+
+function nx(v) {
+  rate(cur.i, v);
+  cur = pick();
+  flip = false;
+  card();
+}
+
+/**
+ * 9. TAB 2: KUIS VARIATIF & GENERATOR SOAL OTOMATIS (KOSAKATA + GRAMMAR + AI)
+ */
+function setQuizMode(m) {
+  quizMode = m;
+  Q = null;
+  orderSelection = [];
+  quiz();
+}
+
+function generateLocalQuestion() {
+  if (quizMode === "vocab_meaning" || quizMode === "vocab_hanzi") {
+    const w = pick();
+    const opts = [w];
+    while (opts.length < 4) {
+      const rand = W[Math.floor(Math.random() * W.length)];
+      if (!opts.some(x => x.i === rand.i || x.m === rand.m)) opts.push(rand);
+    }
+    return {
+      kind: quizMode,
+      w,
+      options: opts.sort(() => Math.random() - 0.5),
+      answered: false,
+      selectedIdx: -1
+    };
+  }
+
+  const useDynamicVocabGrammar = Math.random() < 0.45;
+  if (useDynamicVocabGrammar) {
+    const nouns = W.filter(x => ["茶", "水", "苹果", "书", "米饭", "面包", "牛奶", "电影", "中文", "手机", "猫", "狗"].includes(x.h));
+    const item = nouns[Math.floor(Math.random() * nouns.length)];
+    const patternType = Math.floor(Math.random() * 3);
+
+    if (patternType === 0) {
+      return {
+        kind: "grammar_blank",
+        badge: "Grammar #4 · Kepemilikan (有/没有)",
+        prompt: `Saya tidak punya ${item.m.split(";")[0]}: 我 ___ ${item.h}。`,
+        pinyin: `Wǒ ___ ${item.p}.`,
+        speakText: `我没有${item.h}`,
+        answer: "没有",
+        options: ["没有", "不有", "不是", "很"].sort(() => Math.random() - 0.5),
+        explain: `Untuk menyatakan 'tidak punya ${item.m.split(";")[0]}', gunakan 没有 (méiyǒu), bukan 不有.`,
+        answered: false,
+        selectedVal: null
+      };
+    } else if (patternType === 1) {
+      return {
+        kind: "grammar_blank",
+        badge: "Grammar #5 · Pertanyaan (吗)",
+        prompt: `Apakah kamu suka ${item.m.split(";")[0]}? : 你喜欢${item.h} ___ ？`,
+        pinyin: `Nǐ xǐhuan ${item.p} ___?`,
+        speakText: `你喜欢${item.h}吗`,
+        answer: "吗",
+        options: ["吗", "了", "的", "在"].sort(() => Math.random() - 0.5),
+        explain: `Tambahkan partikel 吗 (ma) di akhir kalimat pernyataan untuk bertanya 'Apakah...?'`,
+        answered: false,
+        selectedVal: null
+      };
+    } else {
+      const subjs = [{ h: "我", p: "Wǒ", m: "Saya" }, { h: "他", p: "Tā", m: "Dia" }, { h: "我们", p: "Wǒmen", m: "Kami" }];
+      const sb = subjs[Math.floor(Math.random() * subjs.length)];
+      const words = [sb.h, "喜欢", item.h];
+      return {
+        kind: "grammar_order",
+        badge: "Grammar #1 · Susun Kalimat S-P-O",
+        prompt: `Susun menjadi kalimat Mandarin: "${sb.m} suka ${item.m.split(";")[0]}"`,
+        words: [...words].sort(() => Math.random() - 0.5),
+        answer: words.join(""),
+        pinyin: `${sb.p} xǐhuan ${item.p}.`,
+        speakText: words.join(""),
+        explain: `Urutan kalimat dasar: Subjek (${sb.h}) + Predikat (喜欢) + Objek (${item.h}).`,
+        answered: false
+      };
+    }
+  }
+
+  const tpl = GRAMMAR_TEMPLATES[Math.floor(Math.random() * GRAMMAR_TEMPLATES.length)];
+  if (tpl.type === "blank") {
+    return {
+      kind: "grammar_blank",
+      badge: `Grammar #${tpl.gIdx + 1} · ${G[tpl.gIdx][0].split(":")[0]}`,
+      prompt: tpl.prompt,
+      pinyin: tpl.pinyin,
+      speakText: tpl.prompt.replace(/___/g, tpl.answer).split(":")[1] || tpl.answer,
+      answer: tpl.answer,
+      options: [...tpl.options].sort(() => Math.random() - 0.5),
+      explain: tpl.explain,
+      answered: false,
+      selectedVal: null
+    };
+  } else {
+    return {
+      kind: "grammar_order",
+      badge: `Grammar #${tpl.gIdx + 1} · Susun Kalimat`,
+      prompt: tpl.prompt,
+      words: [...tpl.words].sort(() => Math.random() - 0.5),
+      answer: tpl.answer,
+      pinyin: tpl.pinyin,
+      speakText: tpl.answer,
+      explain: tpl.explain,
+      answered: false
+    };
+  }
+}
+
+async function generateAIQuizQuestion() {
+  aiQuizLoading = true;
+  quiz();
+
+  const focusWords = W.filter(w => S.st[w.i] !== 2).sort(() => Math.random() - 0.5).slice(0, 8).map(w => `${w.h}(${w.p}:${w.m})`).join(", ");
+  const grammarPick = G[Math.floor(Math.random() * G.length)][0];
+
+  const prompt = `Buatkan 1 soal kuis HSK 1 (level pemula) yang variatif (bisa berupa melengkapi dialog 2 baris, tebak maksud kalimat pendek, atau penggunaan tata bahasa).
+Gunakan sebagian kosakata ini bila cocok: ${focusWords}.
+Fokus grammar: ${grammarPick}.
+Balas HANYA dalam format JSON valid dengan struktur:
+{
+  "badge": "label singkat tipe soal misal Dialog HSK 1",
+  "question": "teks soal dengan Hanzi dan Pinyin (jika dialog, pisahkan baris dengan \\n)",
+  "speakText": "kalimat mandarin utama untuk dibacakan TTS",
+  "options": ["pilihan A", "pilihan B", "pilihan C", "pilihan D"],
+  "answer": "teks salah satu pilihan yang paling benar",
+  "explain": "penjelasan singkat dan ramah dalam Bahasa Indonesia mengapa jawaban itu benar"
+}`;
+
+  try {
+    const res = await callGeminiJSON(prompt);
+    if (res && res.question && Array.isArray(res.options) && res.options.length >= 2 && res.answer) {
+      Q = {
+        kind: "ai_dynamic",
+        badge: `🦌 AI Generator · ${res.badge || "Tantangan HSK 1"}`,
+        prompt: res.question,
+        speakText: res.speakText || "",
+        options: res.options,
+        answer: res.answer,
+        explain: res.explain || "Bagus sekali! Terus berlatih bersama Chopper Laoshi.",
+        answered: false,
+        selectedVal: null
+      };
+    } else {
+      throw new Error("Invalid AI JSON");
+    }
+  } catch (err) {
+    const fallback = generateLocalQuestion();
+    fallback.badge = "🦌 Mode Offline · " + (fallback.badge || "Latihan Campuran");
+    Q = fallback;
+    showToast("Menggunakan generator soal offline pintar 🦌", "info");
+  } finally {
+    aiQuizLoading = false;
+    quiz();
+  }
+}
+
+function quiz() {
+  const modes = [
+    ["vocab_meaning", "🔤 Tebak Arti"],
+    ["vocab_hanzi", "🀄 Tebak Hanzi"],
+    ["grammar_mix", "📐 Grammar & Susun Kalimat"],
+    ["ai_quiz", "✨ Kuis AI Dinamis"]
+  ];
+
+  const acc = S.quizStats.total > 0 ? Math.round((S.quizStats.correct / S.quizStats.total) * 100) : 0;
+
+  let headerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        ${modes.map(([id, label]) => `
+          <button onclick="setQuizMode('${id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${
+            quizMode === id
+              ? "bg-panda-ink text-white border-panda-ink dark:bg-bamboo-600 dark:border-bamboo-600"
+              : "bg-white dark:bg-panda-darkcard text-panda-muted dark:text-stone-300 border-panda-border dark:border-panda-darkborder hover:border-bamboo-400"
+          }">${label}</button>
+        `).join("")}
+      </div>
+      <div class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-bamboo-50 dark:bg-bamboo-900/40 text-bamboo-700 dark:text-bamboo-300">
+        🎯 Skor: ${S.quizStats.correct}/${S.quizStats.total} (${acc}%)
+      </div>
+    </div>
+  `;
+
+  if (aiQuizLoading) {
+    $("v").innerHTML = headerHTML + `
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-10 text-center shadow-panda">
+        <div class="text-5xl mb-3 animate-bounce">🦌</div>
+        <h3 class="font-bold text-base">Chopper AI sedang meracik soal HSK 1 untukmu...</h3>
+        <p class="text-xs text-panda-muted dark:text-stone-400 mt-1">Menyesuaikan kosakata & pola tata bahasa</p>
+      </div>
+    `;
+    return;
+  }
+
+  if (!Q) {
+    if (quizMode === "ai_quiz") {
+      generateAIQuizQuestion();
+      return;
+    }
+    Q = generateLocalQuestion();
+    orderSelection = [];
+  }
+
+  let bodyHTML = "";
+
+  if (Q.kind === "vocab_meaning" || Q.kind === "vocab_hanzi") {
+    const isMeaning = Q.kind === "vocab_meaning";
+    bodyHTML = `
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-6 shadow-panda">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-bamboo-600 dark:text-bamboo-400 uppercase tracking-wider">
+            ${isMeaning ? "Pilih arti bahasa Indonesia yang tepat" : "Pilih aksara Hanzi yang sesuai"}
+          </span>
+          <button onclick="speak('${Q.w.h}', event)" class="w-9 h-9 rounded-full bg-bamboo-50 dark:bg-bamboo-900/50 text-bamboo-700 dark:text-bamboo-300 flex items-center justify-center cursor-pointer">🔊</button>
+        </div>
+
+        <div class="text-center py-5">
+          ${Q.answered && Q.w.e ? `<div class="text-4xl mb-1 animate-pop">${Q.w.e}</div>` : ""}
+          ${isMeaning ? `
+            <div class="hanzi text-5xl sm:text-6xl font-bold text-panda-ink dark:text-white">${Q.w.h}</div>
+            <div class="text-lg font-semibold text-panda-coral mt-2 min-h-[28px]">${Q.answered ? Q.w.p : "•••"}</div>
+          ` : `
+            <div class="text-xl sm:text-2xl font-bold text-panda-ink dark:text-white">${Q.w.m}</div>
+            <div class="text-base font-semibold text-panda-coral mt-1">${Q.answered ? Q.w.p : ""}</div>
+          `}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+          ${Q.options.map((opt, idx) => {
+            let btnStyle = "bg-panda-bg dark:bg-stone-800/80 border-panda-border dark:border-stone-700 hover:border-bamboo-500";
+            if (Q.answered) {
+              if (opt.i === Q.w.i) btnStyle = "bg-bamboo-100 dark:bg-bamboo-900/70 border-bamboo-600 text-bamboo-900 dark:text-bamboo-100 font-bold";
+              else if (idx === Q.selectedIdx) btnStyle = "bg-rose-100 dark:bg-rose-950/70 border-rose-500 text-rose-800 dark:text-rose-200";
+              else btnStyle = "opacity-60 border-panda-border dark:border-stone-800";
+            }
+            return `
+              <button onclick="answerVocab(${idx})" ${Q.answered ? "disabled" : ""} class="p-3.5 rounded-2xl border-2 text-left transition cursor-pointer flex items-center justify-between gap-2 ${btnStyle}">
+                <div>
+                  ${isMeaning
+                    ? `<span class="text-sm font-semibold">${opt.m}</span>`
+                    : `<span class="hanzi text-2xl font-bold">${opt.h}</span> ${Q.answered ? `<span class="text-xs text-panda-muted ml-1">(${opt.p})</span>` : ""}`
+                  }
+                </div>
+                ${Q.answered && opt.e ? `<span class="text-xl">${opt.e}</span>` : ""}
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        ${Q.answered ? `
+          <div class="mt-4 pt-4 border-t border-panda-border dark:border-stone-800 flex items-center justify-between gap-3 animate-pop">
+            <div class="text-xs text-panda-muted dark:text-stone-400">
+              <b>${Q.w.h}</b> (${Q.w.p}) = ${Q.w.m} ${Q.w.e}
+            </div>
+            <button onclick="Q=null;quiz()" class="px-5 py-2.5 rounded-xl bg-bamboo-600 hover:bg-bamboo-700 text-white font-bold text-sm transition cursor-pointer shrink-0">
+              Soal Berikutnya →
+            </button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  } else if (Q.kind === "grammar_blank" || Q.kind === "ai_dynamic") {
+    bodyHTML = `
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-6 shadow-panda">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-bamboo-100 text-bamboo-800 dark:bg-bamboo-900/60 dark:text-bamboo-200">${Q.badge}</span>
+          ${Q.speakText ? `<button onclick="speak('${Q.speakText.replace(/'/g, "")}', event)" class="w-9 h-9 rounded-full bg-bamboo-50 dark:bg-bamboo-900/50 text-bamboo-700 dark:text-bamboo-300 flex items-center justify-center cursor-pointer" title="Dengarkan Kalimat">🔊</button>` : ""}
+        </div>
+
+        <div class="p-4 rounded-2xl bg-panda-bg dark:bg-stone-800/70 border border-panda-border dark:border-stone-700 mb-4">
+          <p class="hanzi text-base sm:text-lg font-semibold whitespace-pre-line leading-relaxed">${Q.prompt}</p>
+          ${Q.pinyin ? `<p class="text-xs sm:text-sm text-panda-coral font-medium mt-1.5">${Q.pinyin}</p>` : ""}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${Q.options.map((opt) => {
+            let btnStyle = "bg-white dark:bg-stone-800 border-panda-border dark:border-stone-700 hover:border-bamboo-500";
+            if (Q.answered) {
+              if (opt === Q.answer) btnStyle = "bg-bamboo-100 dark:bg-bamboo-900/70 border-bamboo-600 text-bamboo-900 dark:text-bamboo-100 font-bold";
+              else if (opt === Q.selectedVal) btnStyle = "bg-rose-100 dark:bg-rose-950/70 border-rose-500 text-rose-800 dark:text-rose-200";
+              else btnStyle = "opacity-60 border-panda-border dark:border-stone-800";
+            }
+            return `
+              <button onclick="answerBlank('${opt.replace(/'/g, "\\'")}')" ${Q.answered ? "disabled" : ""} class="hanzi p-3.5 rounded-2xl border-2 text-left text-sm sm:text-base font-medium transition cursor-pointer ${btnStyle}">
+                ${opt}
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        ${Q.answered ? `
+          <div class="mt-4 p-4 rounded-2xl bg-bamboo-50/80 dark:bg-bamboo-950/40 border border-bamboo-200 dark:border-bamboo-800/60 animate-pop">
+            <div class="text-xs font-bold text-bamboo-800 dark:text-bamboo-300 mb-1">🦌 Penjelasan Chopper Laoshi:</div>
+            <p class="text-xs sm:text-sm text-panda-ink dark:text-stone-200 leading-relaxed">${Q.explain}</p>
+            <div class="mt-3 flex justify-end">
+              <button onclick="Q=null;quiz()" class="px-5 py-2.5 rounded-xl bg-bamboo-600 hover:bg-bamboo-700 text-white font-bold text-sm transition cursor-pointer">
+                Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  } else if (Q.kind === "grammar_order") {
+    bodyHTML = `
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-6 shadow-panda">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">${Q.badge}</span>
+          <button onclick="speak('${Q.speakText}', event)" class="w-9 h-9 rounded-full bg-bamboo-50 dark:bg-bamboo-900/50 text-bamboo-700 dark:text-bamboo-300 flex items-center justify-center cursor-pointer" title="Dengarkan Jawaban">🔊</button>
+        </div>
+
+        <p class="text-sm sm:text-base font-bold mb-3">${Q.prompt}</p>
+
+        <div class="min-h-[60px] p-3 rounded-2xl bg-panda-bg dark:bg-stone-800/80 border-2 border-dashed ${
+          Q.answered
+            ? (orderSelection.join("") === Q.answer ? "border-bamboo-500 bg-bamboo-50/50" : "border-rose-500 bg-rose-50/30")
+            : "border-bamboo-300 dark:border-stone-600"
+        } flex flex-wrap gap-2 items-center mb-4">
+          ${orderSelection.length === 0 ? `<span class="text-xs text-panda-muted dark:text-stone-400">Ketuk potongan kata di bawah untuk menyusun kalimat...</span>` : ""}
+          ${orderSelection.map((wordIdx, pos) => `
+            <button onclick="removeOrderWord(${pos})" ${Q.answered ? "disabled" : ""} class="hanzi px-3.5 py-2 rounded-xl bg-bamboo-600 text-white font-bold text-lg shadow-xs cursor-pointer hover:bg-bamboo-700 transition">
+              ${Q.words[wordIdx]}
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="flex flex-wrap gap-2 justify-center mb-4">
+          ${Q.words.map((w, idx) => {
+            const used = orderSelection.includes(idx);
+            return `
+              <button onclick="addOrderWord(${idx})" ${used || Q.answered ? "disabled" : ""} class="hanzi px-4 py-2.5 rounded-xl border-2 text-lg font-bold transition cursor-pointer ${
+                used
+                  ? "opacity-30 border-panda-border dark:border-stone-800 cursor-not-allowed"
+                  : "bg-white dark:bg-stone-800 border-panda-border dark:border-stone-700 hover:border-bamboo-500 shadow-xs"
+              }">
+                ${w}
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        ${!Q.answered ? `
+          <div class="flex gap-2">
+            <button onclick="orderSelection=[];quiz()" class="px-4 py-2.5 rounded-xl border border-panda-border dark:border-stone-700 text-xs font-bold hover:bg-stone-100 dark:hover:bg-stone-800 cursor-pointer">Reset</button>
+            <button onclick="checkOrderAnswer()" ${orderSelection.length !== Q.words.length ? "disabled" : ""} class="flex-1 py-2.5 rounded-xl bg-bamboo-600 disabled:opacity-40 text-white font-bold text-sm transition cursor-pointer">
+              Periksa Susunan Kalimat
+            </button>
+          </div>
+        ` : `
+          <div class="mt-3 p-4 rounded-2xl bg-bamboo-50/80 dark:bg-bamboo-950/40 border border-bamboo-200 dark:border-bamboo-800/60 animate-pop">
+            <div class="text-xs font-bold ${orderSelection.join("") === Q.answer ? "text-bamboo-700 dark:text-bamboo-300" : "text-rose-600"} mb-1">
+              ${orderSelection.join("") === Q.answer ? "🎉 Tepat Sekali!" : `❌ Belum tepat. Jawaban benar: ${Q.answer}`} (${Q.pinyin})
+            </div>
+            <p class="text-xs sm:text-sm text-panda-ink dark:text-stone-200">${Q.explain}</p>
+            <div class="mt-3 flex justify-end">
+              <button onclick="Q=null;orderSelection=[];quiz()" class="px-5 py-2.5 rounded-xl bg-bamboo-600 hover:bg-bamboo-700 text-white font-bold text-sm transition cursor-pointer">
+                Soal Berikutnya →
+              </button>
+            </div>
+          </div>
+        `}
+      </div>
+    `;
+  }
+
+  $("v").innerHTML = headerHTML + bodyHTML;
+}
+
+function answerVocab(idx) {
+  if (Q.answered) return;
+  Q.answered = true;
+  Q.selectedIdx = idx;
+  const ok = Q.options[idx].i === Q.w.i;
+  S.quizStats.total++;
+  if (ok) S.quizStats.correct++;
+  rate(Q.w.i, ok ? Math.min(2, (S.st[Q.w.i] || 0) + 1) : 0);
+  speak(Q.w.h);
+  quiz();
+}
+
+function answerBlank(val) {
+  if (Q.answered) return;
+  Q.answered = true;
+  Q.selectedVal = val;
+  const ok = val === Q.answer;
+  S.quizStats.total++;
+  if (ok) S.quizStats.correct++;
+  const t = td();
+  S.days[t] = (S.days[t] || 0) + 1;
+  save();
+  head();
+  if (Q.speakText) speak(Q.speakText);
+  quiz();
+}
+
+function addOrderWord(idx) {
+  if (Q.answered || orderSelection.includes(idx)) return;
+  orderSelection.push(idx);
+  quiz();
+}
+
+function removeOrderWord(pos) {
+  if (Q.answered) return;
+  orderSelection.splice(pos, 1);
+  quiz();
+}
+
+function checkOrderAnswer() {
+  if (Q.answered || orderSelection.length !== Q.words.length) return;
+  Q.answered = true;
+  const userSentence = orderSelection.map(i => Q.words[i]).join("");
+  const ok = userSentence === Q.answer;
+  S.quizStats.total++;
+  if (ok) S.quizStats.correct++;
+  const t = td();
+  S.days[t] = (S.days[t] || 0) + 1;
+  save();
+  head();
+  speak(Q.answer);
+  quiz();
+}
+
+/**
+ * 10. TAB 3: DAFTAR KOSAKATA + EMOTICON + FILTER + AUDIO
+ */
+function list() {
+  $("v").innerHTML = `
+    <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-4 sm:p-5 shadow-panda">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3">
+        <div class="sm:col-span-2 relative">
+          <input id="q" type="text" placeholder="🔍 Cari hanzi, pinyin, atau arti..." value="${fq}" class="w-full pl-3.5 pr-3 py-2.5 rounded-xl border border-panda-border dark:border-stone-700 bg-panda-bg dark:bg-stone-800/80 text-sm focus:outline-none focus:border-bamboo-500">
+        </div>
+        <select id="f" class="w-full px-3 py-2.5 rounded-xl border border-panda-border dark:border-stone-700 bg-panda-bg dark:bg-stone-800/80 text-sm focus:outline-none focus:border-bamboo-500 cursor-pointer">
+          <option value="all">Semua Status (300)</option>
+          <option value="n">🆕 Belum dipelajari</option>
+          <option value="0">🔄 Lagi (Sulit)</option>
+          <option value="1">📖 Sedang Belajar</option>
+          <option value="2">🌸 Sudah Hafal</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-panda-muted dark:text-stone-400 mb-2 px-1">
+        <span id="list-count">Menampilkan 300 kata</span>
+        <span>Ketuk baris untuk ubah status</span>
+      </div>
+
+      <div id="ls" class="divide-y divide-panda-border dark:divide-stone-800 max-h-[62vh] overflow-y-auto pr-1"></div>
+    </div>
+  `;
+
+  $("f").value = ff;
+  $("q").oninput = e => { fq = e.target.value.toLowerCase(); rows(); };
+  $("f").onchange = e => { ff = e.target.value; rows(); };
+  rows();
+}
+
+function rows() {
+  const filtered = W.filter(w => {
+    const statusMatch = ff === "all" || (S.st[w.i] === undefined ? "n" : String(S.st[w.i])) === ff;
+    const textMatch = (w.h + " " + w.p + " " + w.m + " " + w.e).toLowerCase().includes(fq);
+    return statusMatch && textMatch;
+  });
+
+  const countEl = $("list-count");
+  if (countEl) countEl.textContent = `Menampilkan ${filtered.length} dari 300 kata`;
+
+  const ls = $("ls");
+  if (!ls) return;
+
+  if (filtered.length === 0) {
+    ls.innerHTML = `<div class="py-10 text-center text-sm text-panda-muted">🦌 Tidak ada kosakata yang cocok dengan pencarianmu.</div>`;
+    return;
+  }
+
+  ls.innerHTML = filtered.map(w => {
+    const st = S.st[w.i];
+    const dotClass = st === 2
+      ? "bg-bamboo-500 ring-4 ring-bamboo-100 dark:ring-bamboo-900/50"
+      : st === 1
+      ? "bg-amber-400 ring-4 ring-amber-100 dark:ring-amber-900/40"
+      : st === 0
+      ? "bg-rose-500 ring-4 ring-rose-100 dark:ring-rose-900/40"
+      : "bg-stone-300 dark:bg-stone-700";
+
+    return `
+      <div onclick="cyc(${w.i})" class="py-3 px-2 flex items-center gap-3 hover:bg-panda-bg dark:hover:bg-stone-800/50 rounded-xl transition cursor-pointer">
+        <div class="w-8 text-center text-xl shrink-0 select-none">${w.e || ""}</div>
+        <div class="hanzi text-xl sm:text-2xl font-bold min-w-[74px] text-panda-ink dark:text-white">${w.h}</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs sm:text-sm font-semibold text-panda-coral">${w.p}</div>
+          <div class="text-xs sm:text-sm text-panda-muted dark:text-stone-300 truncate">${w.m}</div>
+        </div>
+        <button onclick="speak('${w.h}', event)" title="Dengarkan" class="w-8 h-8 rounded-full bg-bamboo-50 dark:bg-stone-800 text-bamboo-700 dark:text-bamboo-300 hover:bg-bamboo-100 flex items-center justify-center text-xs shrink-0 cursor-pointer">🔊</button>
+        <span class="w-3 h-3 rounded-full shrink-0 ml-1 ${dotClass}" title="Status hafalan"></span>
+      </div>
+    `;
+  }).join("");
+}
+
+function cyc(i) {
+  const v = S.st[i] === undefined ? 0 : (S.st[i] + 1) % 3;
+  S.st[i] = v;
+  save();
+  head();
+  rows();
+}
+
+/**
+ * 11. TAB 4: GRAMMAR HSK 1 + AUDIO CONTOH KALIMAT
+ */
+function renderGrammar() {
+  $("v").innerHTML = `
+    <div class="space-y-3">
+      ${G.map((g, n) => `
+        <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[22px] p-5 shadow-panda">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-bamboo-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${n + 1}</span>
+            <div class="flex-1">
+              <h3 class="font-bold text-base text-panda-ink dark:text-white">${g[0]}</h3>
+              <p class="text-xs sm:text-sm text-panda-muted dark:text-stone-400 mt-1">${g[1]}</p>
+              <div class="mt-3 space-y-2">
+                ${g[2].map(ex => `
+                  <div class="p-3 rounded-2xl bg-panda-bg dark:bg-stone-800/70 border border-panda-border dark:border-stone-700/80 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="hanzi text-lg sm:text-xl font-bold text-panda-ink dark:text-white">${ex[0]}</div>
+                      <div class="text-xs font-semibold text-panda-coral">${ex[1]}</div>
+                      <div class="text-xs text-panda-muted dark:text-stone-400">${ex[2]}</div>
+                    </div>
+                    <button onclick="speak('${ex[0]}', event)" class="w-9 h-9 rounded-full bg-white dark:bg-stone-700 border border-panda-border dark:border-stone-600 flex items-center justify-center text-sm hover:border-bamboo-500 shrink-0 cursor-pointer" title="Dengarkan Contoh">🔊</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/**
+ * 12. TAB 5: DASHBOARD PROGRES BELAJAR & STATISTIK LENGKAP
+ */
+function renderProgress() {
+  const cMastered = W.filter(w => S.st[w.i] === 2).length;
+  const cLearning = W.filter(w => S.st[w.i] === 1).length;
+  const cAgain = W.filter(w => S.st[w.i] === 0).length;
+  const cNew = W.length - cMastered - cLearning - cAgain;
+
+  const pMastered = ((cMastered / 300) * 100).toFixed(1);
+  const pLearning = ((cLearning / 300) * 100).toFixed(1);
+  const pAgain = ((cAgain / 300) * 100).toFixed(1);
+
+  const acc = S.quizStats.total > 0 ? Math.round((S.quizStats.correct / S.quizStats.total) * 100) : 0;
+
+  const last14 = [];
+  for (let d = 13; d >= 0; d--) {
+    const dt = new Date(Date.now() - d * 864e5);
+    const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    const label = `${dt.getDate()}/${dt.getMonth() + 1}`;
+    const count = S.days[key] || 0;
+    last14.push({ key, label, count });
+  }
+
+  $("v").innerHTML = `
+    <div class="space-y-4">
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-5 shadow-panda">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-base flex items-center gap-2">🌸 Distribusi Penguasaan 300 Kata</h3>
+          <span class="text-xs font-bold text-bamboo-600 dark:text-bamboo-400">${pMastered}% Selesai</span>
+        </div>
+
+        <div class="h-4 w-full bg-stone-100 dark:bg-stone-800 rounded-full overflow-hidden flex mb-4">
+          <div style="width:${pMastered}%" class="bg-bamboo-500 h-full transition-all" title="Hafal: ${cMastered}"></div>
+          <div style="width:${pLearning}%" class="bg-amber-400 h-full transition-all" title="Belajar: ${cLearning}"></div>
+          <div style="width:${pAgain}%" class="bg-rose-500 h-full transition-all" title="Lagi: ${cAgain}"></div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3 rounded-2xl bg-bamboo-50 dark:bg-bamboo-950/40 border border-bamboo-200 dark:border-bamboo-800/50">
+            <div class="text-xs text-bamboo-700 dark:text-bamboo-300 font-semibold">🌸 Hafal</div>
+            <div class="text-2xl font-extrabold text-bamboo-800 dark:text-bamboo-200 mt-0.5">${cMastered}</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50">
+            <div class="text-xs text-amber-700 dark:text-amber-300 font-semibold">📖 Belajar</div>
+            <div class="text-2xl font-extrabold text-amber-800 dark:text-amber-200 mt-0.5">${cLearning}</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/50">
+            <div class="text-xs text-rose-700 dark:text-rose-300 font-semibold">🔄 Lagi</div>
+            <div class="text-2xl font-extrabold text-rose-800 dark:text-rose-200 mt-0.5">${cAgain}</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-panda-bg dark:bg-stone-800/70 border border-panda-border dark:border-stone-700">
+            <div class="text-xs text-panda-muted dark:text-stone-400 font-semibold">🆕 Belum</div>
+            <div class="text-2xl font-extrabold text-panda-ink dark:text-stone-200 mt-0.5">${cNew}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-5 shadow-panda">
+          <h4 class="font-bold text-sm mb-2">🎯 Performa Kuis</h4>
+          <div class="flex items-end justify-between">
+            <div>
+              <div class="text-3xl font-extrabold text-panda-ink dark:text-white">${acc}%</div>
+              <div class="text-xs text-panda-muted dark:text-stone-400 mt-0.5">${S.quizStats.correct} benar dari ${S.quizStats.total} soal</div>
+            </div>
+            <div class="text-3xl">${acc >= 80 ? "🏆" : acc >= 50 ? "🦌" : "🌱"}</div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-5 shadow-panda">
+          <h4 class="font-bold text-sm mb-2">⚙️ Target Aktivitas Harian</h4>
+          <p class="text-xs text-panda-muted dark:text-stone-400 mb-2.5">Pilih target kartu/soal per hari:</p>
+          <div class="flex gap-2">
+            ${[10, 20, 30, 50].map(g => `
+              <button onclick="updateDailyGoal(${g})" class="flex-1 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                (S.dailyGoal || 10) === g
+                  ? "bg-bamboo-600 text-white border-bamboo-600"
+                  : "bg-panda-bg dark:bg-stone-800 border-panda-border dark:border-stone-700 hover:border-bamboo-400"
+              }">${g}</button>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-5 shadow-panda">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-bold text-sm">📅 Aktivitas 14 Hari Terakhir</h4>
+          <span class="text-xs text-panda-muted dark:text-stone-400">Streak: 🔥 ${S.streak || 0} hari</span>
+        </div>
+        <div class="grid grid-cols-7 gap-2">
+          ${last14.map(d => {
+            const goal = S.dailyGoal || 10;
+            let bg = "bg-stone-100 dark:bg-stone-800 text-stone-400";
+            if (d.count >= goal) bg = "bg-bamboo-600 text-white font-bold";
+            else if (d.count > 0) bg = "bg-bamboo-200 dark:bg-bamboo-800/70 text-bamboo-900 dark:text-bamboo-100 font-semibold";
+            return `
+              <div class="p-2 rounded-xl text-center ${bg} transition" title="${d.key}: ${d.count} aktivitas">
+                <div class="text-[10px] opacity-80">${d.label}</div>
+                <div class="text-xs mt-0.5">${d.count}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] p-5 shadow-panda">
+        <h4 class="font-bold text-sm mb-1">💾 Kelola Data Progres</h4>
+        <p class="text-xs text-panda-muted dark:text-stone-400 mb-3">Simpan cadangan progres belajarmu agar tidak hilang saat ganti perangkat.</p>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportProgress()" class="px-4 py-2 rounded-xl bg-bamboo-50 dark:bg-bamboo-900/40 text-bamboo-700 dark:text-bamboo-300 border border-bamboo-200 dark:border-bamboo-800 text-xs font-bold hover:bg-bamboo-100 cursor-pointer">📤 Export JSON</button>
+          <label class="px-4 py-2 rounded-xl bg-panda-bg dark:bg-stone-800 border border-panda-border dark:border-stone-700 text-xs font-bold hover:border-bamboo-400 cursor-pointer">
+            📥 Import JSON
+            <input type="file" accept=".json" onchange="importProgress(event)" class="hidden">
+          </label>
+          <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 text-xs font-bold hover:bg-rose-100 cursor-pointer ml-auto">🗑️ Reset Progres</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateDailyGoal(g) {
+  S.dailyGoal = g;
+  save();
+  head();
+  renderProgress();
+  showToast(`Target harian diubah menjadi ${g} aktivitas 🌸`, "ok");
+}
+
+function exportProgress() {
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(S, null, 2));
+  const a = document.createElement("a");
+  a.setAttribute("href", dataStr);
+  a.setAttribute("download", `tony-tony-chinese-backup-${td()}.json`);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast("File cadangan progres berhasil diunduh!", "ok");
+}
+
+function importProgress(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && typeof parsed.st === "object") {
+        S = { ...DEFAULT_STATE, ...parsed };
+        save();
+        head();
+        renderProgress();
+        showToast("Progres berhasil dipulihkan! 🦌", "ok");
+      } else {
+        showToast("Format file JSON tidak valid.", "err");
+      }
+    } catch (err) {
+      showToast("Gagal membaca file backup.", "err");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function confirmReset() {
+  showConfirmModal(
+    "Reset Semua Progres?",
+    "Semua status hafalan 300 kata, streak harian, dan skor kuis akan dihapus permanen.",
+    () => {
+      S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      save();
+      head();
+      renderProgress();
+      showToast("Progres telah di-reset ke awal.", "info");
+    }
+  );
+}
+
+/**
+ * 13. INTEGRASI GEMINI API (EXPONENTIAL BACKOFF) + TUTOR CHOPPER AI
+ */
+function getGeminiKey() {
+  try { return (localStorage.getItem("gemini_api_key") || "").trim(); } catch (e) { return ""; }
+}
+function saveGeminiKey() {
+  const el = $("gkey");
+  const v = el ? el.value.trim() : "";
+  if (!v) { showToast("Tempel kunci API Gemini dulu ya.", "err"); return; }
+  try { localStorage.setItem("gemini_api_key", v); } catch (e) {}
+  showToast("Kunci API tersimpan di perangkat ini.", "ok");
+  renderAITutor();
+}
+function clearGeminiKey() {
+  try { localStorage.removeItem("gemini_api_key"); } catch (e) {}
+  renderAITutor();
+}
+
+async function fetchWithBackoff(url, options, maxRetries = 3) {
+  let delay = 1000;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const response = await fetch(url, options);
+      if (!response.ok) {
+        if (response.status === 429 || response.status >= 500) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+      }
+      return await response.json();
+    } catch (err) {
+      if (attempt === maxRetries) throw err;
+      await new Promise(r => setTimeout(r, delay));
+      delay *= 2;
+    }
+  }
+}
+
+async function callGeminiText(userPrompt, systemInstruction) {
+  const apiKey = getGeminiKey();
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+  const payload = {
+    contents: [{ parts: [{ text: userPrompt }] }],
+    systemInstruction: { parts: [{ text: systemInstruction }] }
+  };
+  const data = await fetchWithBackoff(apiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+}
+
+async function callGeminiJSON(userPrompt) {
+  const apiKey = getGeminiKey();
+  const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+  const payload = {
+    contents: [{ parts: [{ text: userPrompt }] }],
+    generationConfig: {
+      responseMimeType: "application/json"
+    }
+  };
+  const data = await fetchWithBackoff(apiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+  return JSON.parse(raw);
+}
+
+function formatMarkdownSimple(txt) {
+  return txt
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<b>$1</b>")
+    .replace(/\n/g, "<br>");
+}
+
+function renderAITutor() {
+  const quickPrompts = [
+    "Buatkan 3 contoh kalimat pakai kata yang belum aku hafal",
+    "Jelaskan beda 不 (bù) dan 没有 (méiyǒu)",
+    "Ajak aku ngobrol percakapan singkat HSK 1!",
+    "Tips cepat menghafal nada Mandarin untuk pemula"
+  ];
+
+  $("v").innerHTML = `
+    <div class="bg-white dark:bg-panda-darkcard border border-panda-border dark:border-panda-darkborder rounded-[24px] shadow-panda overflow-hidden flex flex-col h-[72vh] max-h-[640px]">
+      <div class="px-5 py-3.5 bg-bamboo-50 dark:bg-bamboo-950/60 border-b border-panda-border dark:border-panda-darkborder flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🦌</span>
+          <div>
+            <div class="font-bold text-sm text-panda-ink dark:text-white">Chopper Laoshi · Tutor Mandarin AI</div>
+            <div class="text-[11px] text-bamboo-700 dark:text-bamboo-300 flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-bamboo-500 inline-block"></span> Online & siap membantu HSK 1
+            </div>
+          </div>
+        </div>
+        <button onclick="clearGeminiKey()" title="Ganti kunci API" class="text-xs font-semibold text-panda-muted px-2.5 py-1 rounded-lg border border-panda-border dark:border-stone-700 cursor-pointer mr-1.5">🔑</button><button onclick="resetChat()" class="text-xs font-semibold text-panda-muted hover:text-panda-ink dark:hover:text-white px-2.5 py-1 rounded-lg border border-panda-border dark:border-stone-700 cursor-pointer">Bersihkan</button>
+      </div>
+
+      ${getGeminiKey() ? "" : `
+      <div class="px-4 py-3 bg-amber-50 dark:bg-stone-800 border-b border-panda-border dark:border-panda-darkborder text-xs">
+        <div class="font-semibold mb-1.5">🔑 Tutor AI butuh kunci API Gemini milikmu (gratis di aistudio.google.com)</div>
+        <div class="flex gap-2">
+          <input id="gkey" type="password" placeholder="Tempel kunci API di sini" class="flex-1 px-3 py-2 rounded-xl border border-panda-border dark:border-stone-700 bg-white dark:bg-stone-900 text-xs focus:outline-none" autocomplete="off">
+          <button onclick="saveGeminiKey()" class="px-3 py-2 rounded-xl bg-bamboo-600 text-white font-bold text-xs shrink-0 cursor-pointer">Simpan</button>
+        </div>
+      </div>`}
+
+      <div id="chat-feed" class="flex-1 overflow-y-auto p-4 space-y-3">
+        ${chatMessages.map(m => {
+          const isUser = m.role === "user";
+          return `
+            <div class="flex ${isUser ? "justify-end" : "justify-start"}">
+              <div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
+                isUser
+                  ? "bg-bamboo-600 text-white rounded-br-xs"
+                  : "bg-panda-bg dark:bg-stone-800/90 text-panda-ink dark:text-stone-100 border border-panda-border dark:border-stone-700 rounded-bl-xs"
+              }">
+                <div>${formatMarkdownSimple(m.text)}</div>
+                ${!isUser && m.chinese ? `
+                  <button onclick="speak('${m.chinese.replace(/'/g, "")}', event)" class="mt-2 inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-white dark:bg-stone-700 text-bamboo-700 dark:text-bamboo-300 border border-panda-border dark:border-stone-600 cursor-pointer">
+                    🔊 Dengarkan Mandarin
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+        ${chatLoading ? `
+          <div class="flex justify-start">
+            <div class="bg-panda-bg dark:bg-stone-800 border border-panda-border dark:border-stone-700 rounded-2xl px-4 py-3 text-xs text-panda-muted flex items-center gap-2">
+              <span class="animate-bounce">🦌</span> Chopper Laoshi sedang mengetik...
+            </div>
+          </div>
+        ` : ""}
+      </div>
+
+      <div class="px-4 py-2 border-t border-panda-border dark:border-stone-800 flex gap-1.5 overflow-x-auto no-scrollbar bg-panda-bg/50 dark:bg-stone-900/40">
+        ${quickPrompts.map(qp => `
+          <button onclick="sendChat('${qp.replace(/'/g, "\\'")}')" ${chatLoading ? "disabled" : ""} class="px-3 py-1.5 rounded-full bg-white dark:bg-stone-800 border border-panda-border dark:border-stone-700 hover:border-bamboo-500 text-[11px] font-medium whitespace-nowrap transition cursor-pointer">
+            ✨ ${qp}
+          </button>
+        `).join("")}
+      </div>
+
+      <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-panda-border dark:border-panda-darkborder flex gap-2 bg-white dark:bg-panda-darkcard">
+        <input id="chat-input" type="text" placeholder="Tulis pertanyaan atau balas dalam Mandarin/Pinyin..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-panda-border dark:border-stone-700 bg-panda-bg dark:bg-stone-800 text-sm focus:outline-none focus:border-bamboo-500" autocomplete="off">
+        <button type="submit" ${chatLoading ? "disabled" : ""} class="px-4 py-2.5 rounded-xl bg-bamboo-600 hover:bg-bamboo-700 disabled:opacity-50 text-white font-bold text-sm transition cursor-pointer shrink-0">
+          Kirim
+        </button>
+      </form>
+    </div>
+  `;
+
+  const feed = $("chat-feed");
+  if (feed) feed.scrollTop = feed.scrollHeight;
+}
+
+function resetChat() {
+  chatMessages = [
+    {
+      role: "assistant",
+      text: "Obrolan dibersihkan! 🦌 Apa yang ingin kita pelajari sekarang?"
+    }
+  ];
+  renderAITutor();
+}
+
+function handleChatSubmit(e) {
+  e.preventDefault();
+  const inp = $("chat-input");
+  if (!inp || !inp.value.trim() || chatLoading) return;
+  const msg = inp.value.trim();
+  inp.value = "";
+  sendChat(msg);
+}
+
+async function sendChat(text) {
+  if (chatLoading) return;
+  if (!getGeminiKey()) { showToast("Isi dulu kunci API Gemini di bagian atas obrolan.", "err"); return; }
+  chatMessages.push({ role: "user", text });
+  chatLoading = true;
+  renderAITutor();
+
+  const unlearnedSample = W.filter(w => S.st[w.i] !== 2).slice(0, 12).map(w => `${w.h} (${w.p}: ${w.m})`).join(", ");
+  const masteredCount = W.filter(w => S.st[w.i] === 2).length;
+
+  const sysPrompt = `Kamu adalah "Chopper Laoshi" (terinspirasi dari Tony Tony Chopper yang ceria, ramah, suka dipuji, dan suportif), guru bahasa Mandarin HSK 1 yang menjelaskan dalam Bahasa Indonesia yang mudah dipahami.
+Aturan penting:
+1. Setiap kali memberikan contoh kalimat Mandarin, SELALU sertakan Hanzi, Pinyin (dengan tanda nada), dan artinya dalam Bahasa Indonesia.
+2. Jika pengguna mengajak roleplay/ngobrol Mandarin, balas dengan 1-2 kalimat HSK 1 sederhana (Hanzi + Pinyin + Arti), koreksi dengan lembut jika ada kesalahan ketik/grammar dari pengguna, lalu ajukan pertanyaan lanjutan sederhana untuk menjaga percakapan.
+3. Konteks siswa saat ini: sudah hafal ${masteredCount}/300 kata. Contoh kata yang belum dihafal siswa: ${unlearnedSample}.
+4. Jaga jawaban tetap ringkas, terstruktur, dan gunakan emoji rusa/sakura secukupnya.`;
+
+  const historyContext = chatMessages.slice(-6).map(m => `${m.role === "user" ? "Siswa" : "Chopper Laoshi"}: ${m.text}`).join("\n");
+
+  try {
+    const reply = await callGeminiText(historyContext, sysPrompt);
+    const chineseMatches = reply.match(/[\u4e00-\u9fa5，。？！]+/g);
+    const chineseSpeech = chineseMatches ? chineseMatches.slice(0, 4).join(" ") : "";
+
+    chatMessages.push({
+      role: "assistant",
+      text: reply || "Maaf, Chopper Laoshi sedang makan permen kapas sebentar 🍭. Coba tanya lagi ya!",
+      chinese: chineseSpeech
+    });
+  } catch (err) {
+    chatMessages.push({
+      role: "assistant",
+      text: "Ups! Koneksi ke Chopper Laoshi sedang terganggu 🦌📡. Pastikan koneksi internetmu aktif, atau coba lagi beberapa saat lagi ya!"
+    });
+  } finally {
+    chatLoading = false;
+    renderAITutor();
+  }
+}
+
+/**
+ * 14. INISIALISASI APLIKASI
+ */
+applyTheme();
+head();
+nav();
+show();
+</script>
+</body>
+</html>

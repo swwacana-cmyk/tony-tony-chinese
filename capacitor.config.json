@@ -1,0 +1,7 @@
+{
+  "appId": "id.tonytony.chinese",
+  "appName": "Tony Tony Chinese",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}
